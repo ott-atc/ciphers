@@ -37,8 +37,9 @@ export class CaesarCipher {
         const alphabetSet = isLowerCase ? 26 : 26
         const setStartIndex = isLowerCase ? 0 : 26
 
-        const newIndex = ((index - setStartIndex + shift) % alphabetSet) + setStartIndex
-        const normalizedIndex = newIndex < 0 ? newIndex + alphabetLength : newIndex
+        const alphabetIndex = index - setStartIndex
+        const wrappedIndex = ((alphabetIndex + shift) % alphabetSet + alphabetSet) % alphabetSet
+        const normalizedIndex = setStartIndex + wrappedIndex
 
         return this.alphabet[normalizedIndex]
       })
